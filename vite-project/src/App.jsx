@@ -13,29 +13,23 @@ const NAV_ITEMS = [
 const SKILL_GROUPS = [
   {
     title: 'Frontend',
-    items: ['React.js', 'Next.js', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS', 'Material UI'],
+    items: ['React.js', 'Angular', 'Next.js', 'TypeScript', 'Redux', 'Redux Toolkit', 'Tailwind CSS', 'Material UI'],
     delay: 80,
   },
   {
     title: 'Backend',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.io', 'Microservices'],
+    items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.io'],
     delay: 140,
   },
   {
     title: 'Database',
-    items: ['MongoDB', 'Mongoose', 'Aggregation Pipelines', 'Indexing'],
+    items: ['MongoDB', 'Mongoose', 'Aggregations', 'SQL', 'PostgreSQL'],
     delay: 200,
   },
   {
-    title: 'Security',
-    items: ['JWT', 'OAuth 2.0', 'RBAC'],
+    title: 'Security & DevOps',
+    items: ['JWT', 'OAuth', 'RBAC', 'GitHub Actions'],
     delay: 260,
-  },
-  {
-    title: 'Tools',
-    items: ['Git', 'GitHub Actions', 'Webpack', 'Vite', 'Agile/Scrum'],
-    delay: 320,
-    wide: true,
   },
 ];
 
@@ -47,7 +41,7 @@ const EXPERIENCES = [
     current: true,
     delay: 100,
     summary:
-      'Building and maintaining enterprise web applications with Next.js, React, Node.js, and MongoDB. I implement real-time notifications and messaging, improve performance with caching, code splitting, and lazy loading, and manage CI/CD pipelines through GitHub Actions.',
+      'Building enterprise apps with Next.js, React, Node.js, and MongoDB. Adding real-time notifications, improving performance with caching and lazy loading, and managing GitHub Actions CI/CD.',
   },
   {
     role: 'Full-Stack MERN Developer',
@@ -56,7 +50,7 @@ const EXPERIENCES = [
     current: false,
     delay: 200,
     summary:
-      'Designed secure REST APIs for appointment scheduling, user management, and reporting. Optimized MongoDB schemas and aggregation pipelines, implemented JWT/OAuth 2.0 security with RBAC, and built responsive React applications.',
+      'Built secure REST APIs for scheduling, user management, and reporting. Optimized MongoDB and implemented JWT/OAuth 2.0 with RBAC for responsive React apps.',
   },
 ];
 
@@ -141,7 +135,7 @@ function App() {
       { rootMargin: '-38% 0px -52% 0px', threshold: 0 }
     );
 
-    sectionEls.forEach((sec) => sectionObserver.observe(sec));
+    sectionEls.forEach((section) => sectionObserver.observe(section));
 
     return () => {
       revealObserver.disconnect();
@@ -236,12 +230,6 @@ function App() {
 
   return (
     <div className={`portfolio-root ${isReady ? 'is-ready' : ''}`}>
-      {/* Subtle Ambient Shapes */}
-      <div className="ambient-bg" aria-hidden="true">
-        <div className="blob blob-left" />
-        <div className="blob blob-right" />
-      </div>
-
       {/* Floating Pill Navbar */}
       <header
         ref={navRef}
@@ -259,6 +247,7 @@ function App() {
                 <a
                   href={`#${item.id}`}
                   className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+                  onClick={() => setActiveSection(item.id)}
                 >
                   {item.label}
                 </a>
@@ -313,7 +302,10 @@ function App() {
               key={item.id}
               href={`#${item.id}`}
               className={`mobile-link ${activeSection === item.id ? 'active' : ''}`}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                setActiveSection(item.id);
+                setMobileMenuOpen(false);
+              }}
             >
               {item.label}
             </a>
@@ -321,10 +313,16 @@ function App() {
         </div>
       </header>
 
-      <main>
+      <main className="portfolio-layout">
         {/* Hero Section */}
-        <section id="home" className="hero">
-          <div className="container hero-container">
+        <section id="home" className="hero portfolio-panel">
+          <p className="panel-label">01 · HERO SECTION</p>
+          <div className="container panel-frame hero-container">
+            <div className="availability-pill">
+              <span className="availability-dot" />
+              Available for Full-Time Roles &amp; Freelance
+            </div>
+
             <div
               className="avatar-wrap hero-enter"
               style={{ '--enter-delay': '0.16s', '--enter-duration': '0.75s' }}
@@ -357,7 +355,10 @@ function App() {
               className="hero-title hero-enter"
               style={{ '--enter-delay': '0.3s', '--enter-duration': '0.8s' }}
             >
-              Hi, I&apos;m a Full-Stack MERN Developer<span className="accent-dot">.</span>
+              <span className="hero-intro">Hi, I&apos;m Muhammad Umar</span>
+              <span className="hero-role">
+                Full-Stack <span className="accent-dot">MERN</span> Developer.
+              </span>
             </h1>
 
             <p
@@ -369,83 +370,34 @@ function App() {
               Islamabad, Pakistan.
             </p>
 
-            <div
-              className="hero-socials hero-enter"
-              style={{ '--enter-delay': '0.58s', '--enter-duration': '0.75s' }}
-            >
-              <a
-                href="https://github.com/MuhammadUmar1237"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-icon-btn"
-                aria-label="GitHub"
-                title="GitHub"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                </svg>
-              </a>
+            <div className="hero-tech-tags" aria-label="Core technologies">
+              {['React.js', 'Next.js', 'Node.js', 'MongoDB', 'TypeScript', 'Tailwind CSS'].map(
+                (tech) => (
+                  <span key={tech}>{tech}</span>
+                )
+              )}
+            </div>
 
-              <a
-                href="mailto:umarprogrammer24@gmail.com"
-                className="social-icon-btn"
-                aria-label="Email"
-                title="umarprogrammer24@gmail.com"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
+            <div className="hero-actions">
+              <a href="#projects" className="hero-primary-btn">
+                View My Works <span aria-hidden="true">→</span>
+              </a>
+              <a href="#contact" className="hero-secondary-btn">
+                Contact Me
               </a>
             </div>
-          </div>
 
-          <a
-            href="#about"
-            className="scroll-cue hero-enter"
-            style={{ '--enter-delay': '0.74s', '--enter-duration': '0.8s' }}
-            aria-label="Scroll down"
-          >
-            <span>Scroll Down</span>
-            <span className="scroll-arrow">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <polyline points="19 12 12 19 5 12" />
-              </svg>
-            </span>
-          </a>
+            <a href="#about" className="scroll-cue">
+              <span>Scroll Down</span>
+              <span className="scroll-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
         </section>
 
         {/* About & Skills Section */}
-        <section id="about" className="section">
-          <div className="container">
+        <section id="about" className="section portfolio-panel">
+          <p className="panel-label">02 · ABOUT &amp; SKILLS</p>
+          <div className="container panel-frame">
             <div className="section-header" data-reveal="up" data-duration="750">
               <span className="section-eyebrow">About</span>
               <h2 className="section-title">
@@ -455,12 +407,12 @@ function App() {
 
             <div className="about-card card" data-reveal="up" data-delay="100" data-duration="800">
               <p className="about-text">
-                I&apos;m a results-driven Full-Stack Developer specializing in the MERN stack and
-                Next.js. I build high-performance REST APIs, server-side rendered web applications,
-                and real-time features using Socket.io. I also implement secure authentication with
-                JWT, OAuth 2.0, and role-based access control (RBAC). I have hands-on experience
-                with MongoDB schema design, query optimization, and CI/CD pipelines using GitHub
-                Actions, and I work comfortably in Agile teams.
+                I&apos;m a Senior Full-Stack MERN Developer with 4+ years of experience building
+                scalable, secure, and SEO-friendly web applications with Next.js, React, Node.js,
+                and MongoDB. I specialize in REST APIs, real-time features with Socket.io,
+                JWT/OAuth 2.0 authentication with RBAC, and automated CI/CD pipelines. I&apos;ve
+                delivered healthcare, hospital, and vaccination management platforms used in
+                real-world workflows.
               </p>
             </div>
 
@@ -494,8 +446,9 @@ function App() {
         </section>
 
         {/* Projects Section */}
-        <section id="projects" className="section">
-          <div className="container">
+        <section id="projects" className="section portfolio-panel">
+          <p className="panel-label">03 · SELECTED PROJECTS</p>
+          <div className="container panel-frame">
             <div className="section-header" data-reveal="up" data-duration="750">
               <span className="section-eyebrow">Projects</span>
               <h2 className="section-title">
@@ -512,8 +465,38 @@ function App() {
                   data-delay={project.delay}
                   data-duration="800"
                 >
-                  <span className="project-index">{project.index}</span>
-                  <h3 className="project-title">{project.title}</h3>
+                  <div className={`project-preview project-preview-${project.index}`} aria-hidden="true">
+                    <div className="preview-sidebar">
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className="preview-screen">
+                      <div className="preview-topbar">
+                        <span />
+                        <i />
+                      </div>
+                      <div className="preview-stat-row">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <div className="preview-chart">
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="project-title-row">
+                    <span className="project-index">{project.index}</span>
+                    <h3 className="project-title">{project.title}</h3>
+                  </div>
                   <p className="project-desc">{project.description}</p>
                   <div className="project-stack">
                     {project.stack.map((tech) => (
@@ -522,6 +505,10 @@ function App() {
                       </span>
                     ))}
                   </div>
+                  <div className="project-links" aria-hidden="true">
+                    <span className="project-link project-link-primary">Live Demo ↗</span>
+                    <span className="project-link">GitHub ↗</span>
+                  </div>
                 </article>
               ))}
             </div>
@@ -529,8 +516,9 @@ function App() {
         </section>
 
         {/* Experience Section */}
-        <section id="experience" className="section">
-          <div className="container">
+        <section id="experience" className="section portfolio-panel">
+          <p className="panel-label">04 · EXPERIENCE &amp; CONTACT</p>
+          <div className="container panel-frame">
             <div className="section-header" data-reveal="up" data-duration="750">
               <span className="section-eyebrow">Experience</span>
               <h2 className="section-title">
@@ -562,33 +550,15 @@ function App() {
                 </article>
               ))}
             </div>
+
           </div>
         </section>
 
-        {/* Contact Me Section */}
-        <section id="contact" className="section contact-section">
-          <div className="container">
+        <section id="contact" className="section portfolio-panel contact-section">
+          <div className="container panel-frame">
             <div className="contact-wrapper">
               <div className="contact-head" data-reveal="up" data-duration="750">
-                <div className="contact-pill">
-                  <span className="contact-pill-icon" aria-hidden="true">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                      <line x1="8" y1="9" x2="16" y2="9" />
-                      <line x1="8" y1="13" x2="13" y2="13" />
-                    </svg>
-                  </span>
-                  <span>Have Questions Or Ideas? Let&apos;s Talk!</span>
-                </div>
+                <span className="section-eyebrow">Contact Me</span>
                 <h2 className="contact-heading">Contact Me</h2>
               </div>
 
@@ -599,30 +569,32 @@ function App() {
                 data-duration="800"
               >
                 <form className="contact-form" onSubmit={handleContactSubmit} noValidate>
-                  <div className="form-field">
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      placeholder="Enter your name"
-                      aria-label="Enter your name"
-                      className="form-input"
-                      required
-                    />
-                  </div>
+                  <div className="form-field-row">
+                    <div className="form-field">
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        placeholder="Name"
+                        aria-label="Enter your name"
+                        className="form-input"
+                        required
+                      />
+                    </div>
 
-                  <div className="form-field">
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="Enter your email"
-                      aria-label="Enter your email"
-                      className="form-input"
-                      required
-                    />
+                    <div className="form-field">
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="Email"
+                        aria-label="Enter your email"
+                        className="form-input"
+                        required
+                      />
+                    </div>
                   </div>
 
                   <div className="form-field">
@@ -630,7 +602,7 @@ function App() {
                       name="message"
                       value={formData.message}
                       onChange={handleInputChange}
-                      placeholder="Enter your message"
+                      placeholder="Message"
                       aria-label="Enter your message"
                       className="form-textarea"
                       required
@@ -639,7 +611,7 @@ function App() {
 
                   <div className="form-footer-row">
                     <button type="submit" className="submit-btn" disabled={submitting}>
-                      <span>{submitting ? 'Sending...' : 'Submit'}</span>
+                      <span>{submitting ? 'Sending...' : 'Submit Message'}</span>
                       <svg
                         width="16"
                         height="16"
@@ -665,38 +637,10 @@ function App() {
                 </form>
               </div>
 
-              <div
-                className="contact-direct-links"
-                data-reveal="up"
-                data-delay="180"
-                data-duration="750"
-              >
-                <a href="mailto:umarprogrammer24@gmail.com" className="direct-link">
-                  umarprogrammer24@gmail.com
-                </a>
-                <span className="direct-sep" aria-hidden="true">
-                  ·
-                </span>
-                <a
-                  href="https://github.com/MuhammadUmar1237"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="direct-link"
-                >
-                  github.com/MuhammadUmar1237
-                </a>
-              </div>
             </div>
           </div>
         </section>
       </main>
-
-      {/* Minimal Footer */}
-      <footer className="footer">
-        <div className="container footer-inner">
-          <p className="footer-copy">© 2026 Muhammad Umar · Islamabad, Pakistan</p>
-        </div>
-      </footer>
 
       {/* CV / Resume Preview Modal */}
       {resumeOpen ? (
