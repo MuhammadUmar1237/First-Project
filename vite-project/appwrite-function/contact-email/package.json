@@ -1,0 +1,10 @@
+{
+  "name": "contact-email",
+  "version": "1.0.0",
+  "description": "Appwrite Function to forward portfolio contact form messages to Muhammad Umar's email",
+  "main": "src/main.js",
+  "type": "module",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
