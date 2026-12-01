@@ -320,7 +320,7 @@ function App() {
           <div className="container panel-frame hero-container">
             <div className="availability-pill">
               <span className="availability-dot" />
-              Available for Full-Time Roles &amp; Freelance
+              Available for Freelance Projects
             </div>
 
             <div
