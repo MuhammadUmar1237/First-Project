@@ -13,44 +13,76 @@ const NAV_ITEMS = [
 const SKILL_GROUPS = [
   {
     title: 'Frontend',
-    items: ['React.js', 'Angular', 'Next.js', 'TypeScript', 'Redux', 'Redux Toolkit', 'Tailwind CSS', 'Material UI'],
+    items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3'],
+    wide: true,
     delay: 80,
   },
   {
     title: 'Backend',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.io'],
-    delay: 140,
+    items: ['Node.js', 'Express.js'],
+    delay: 120,
   },
   {
     title: 'Database',
-    items: ['MongoDB', 'Mongoose', 'Aggregations', 'SQL', 'PostgreSQL'],
+    items: ['MongoDB', 'PostgreSQL'],
+    delay: 160,
+  },
+  {
+    title: 'API Development',
+    items: ['RESTful APIs', 'GraphQL'],
     delay: 200,
   },
   {
-    title: 'Security & DevOps',
-    items: ['JWT', 'OAuth', 'RBAC', 'GitHub Actions'],
-    delay: 260,
+    title: 'Cloud & Deployment',
+    items: ['AWS', 'Docker', 'CI/CD'],
+    delay: 240,
+  },
+  {
+    title: 'Version Control',
+    items: ['Git', 'GitHub', 'GitLab'],
+    delay: 280,
+  },
+  {
+    title: 'Testing',
+    items: ['Jest', 'React Testing Library'],
+    delay: 320,
   },
 ];
 
 const EXPERIENCES = [
   {
-    role: 'Senior Full-Stack MERN Developer',
-    company: 'CloudQuik',
+    role: 'Senior Full-Stack Engineer',
+    company: 'Softvolta',
+    location: 'Islamabad, Pakistan',
     period: 'April 2024 – Present',
     current: true,
     delay: 100,
-    summary:
-      'Building enterprise apps with Next.js, React, Node.js, and MongoDB. Adding real-time notifications, improving performance with caching and lazy loading, and managing GitHub Actions CI/CD.',
+    highlights: [
+      'Design, develop, and maintain scalable, high-volume enterprise web applications using MongoDB, Express.js, React.js, Next.js, TypeScript, and Node.js',
+      'Develop responsive, high-performance, and SEO-friendly frontend interfaces with React.js and Next.js utilizing SSR, Redux Toolkit, and reusable Tailwind CSS component libraries',
+      'Build secure and scalable backend services, RESTful APIs, GraphQL endpoints, and third-party service integrations using Node.js and Express.js',
+      'Optimize MongoDB and PostgreSQL database architectures, queries, and application performance via server-side caching, code splitting, lazy loading, and bundle optimization',
+      'Implement real-time bidirectional features including instant notifications, live alert tracking, and messaging using Socket.io',
+      'Manage application deployment, cloud infrastructure on AWS, Docker containerization, and automated CI/CD pipelines via GitHub Actions and GitLab CI',
+      'Write unit and integration tests using Jest and React Testing Library to ensure reliability, troubleshoot complex technical issues, and resolve production-level bugs',
+      'Conduct pull request code reviews, manage Git branching workflows, mentor junior developers, contribute to microservices and architectural decisions, and collaborate with UI/UX designers, product managers, and QA teams',
+      'Take end-to-end ownership of projects from technical planning and estimation through production deployment within Agile sprints',
+    ],
   },
   {
     role: 'Full-Stack MERN Developer',
     company: 'Ewarenet',
-    period: 'May 2022 – February 2024',
+    location: 'Islamabad, Pakistan',
+    period: 'May 2022 – Feb 2024',
     current: false,
     delay: 200,
-    summary:
-      'Built secure REST APIs for scheduling, user management, and reporting. Optimized MongoDB and implemented JWT/OAuth 2.0 with RBAC for responsive React apps.',
+    highlights: [
+      'Designed, built, and secured scalable RESTful APIs in Node.js and Express.js for appointment scheduling, user identity management, patient workflows, and automated reporting',
+      'Engineered optimized MongoDB schemas, Mongoose data access layers, indexing strategies, and multi-stage aggregation pipelines alongside PostgreSQL relational queries to improve performance',
+      'Implemented end-to-end application security through JWT authentication, OAuth 2.0 authorization flows, request validation, secure coding practices, and multi-tier Role-Based Access Control (RBAC)',
+      'Developed responsive React.js single-page applications and integrated third-party APIs while adhering to clean data structures, algorithms, and design patterns',
+      'Wrote unit tests, debugged production issues, and collaborated with cross-functional teams using Git, GitHub/GitLab version control, and Agile/Scrum practices',
+    ],
   },
 ];
 
@@ -85,7 +117,6 @@ function App() {
   const [isReady, setIsReady] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
 
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -101,13 +132,12 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const revealEls = document.querySelectorAll('[data-reveal]');
-    revealEls.forEach((el) => {
+    const prepareRevealEl = (el) => {
       const duration = el.getAttribute('data-duration') || '750';
       const delay = el.getAttribute('data-delay') || '0';
       el.style.setProperty('--reveal-duration', `${duration}ms`);
       el.style.setProperty('--reveal-delay', `${delay}ms`);
-    });
+    };
 
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -118,10 +148,28 @@ function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
+      { threshold: 0.01, rootMargin: '0px' }
     );
 
-    revealEls.forEach((el) => revealObserver.observe(el));
+    const observeRevealEl = (el) => {
+      if (el.classList.contains('is-visible')) return;
+      prepareRevealEl(el);
+      revealObserver.observe(el);
+    };
+
+    document.querySelectorAll('[data-reveal]').forEach(observeRevealEl);
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return;
+          if (node.matches('[data-reveal]')) observeRevealEl(node);
+          node.querySelectorAll('[data-reveal]').forEach(observeRevealEl);
+        });
+      });
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     const sectionEls = document.querySelectorAll('main section[id]');
     const sectionObserver = new IntersectionObserver(
@@ -138,6 +186,7 @@ function App() {
     sectionEls.forEach((section) => sectionObserver.observe(section));
 
     return () => {
+      mutationObserver.disconnect();
       revealObserver.disconnect();
       sectionObserver.disconnect();
     };
@@ -152,25 +201,6 @@ function App() {
     document.addEventListener('click', handleOutsideClick);
     return () => document.removeEventListener('click', handleOutsideClick);
   }, []);
-
-  useEffect(() => {
-    if (!resumeOpen) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setResumeOpen(false);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [resumeOpen]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -237,10 +267,6 @@ function App() {
         style={{ '--enter-delay': '0.05s', '--enter-duration': '0.7s' }}
       >
         <nav className="navbar" aria-label="Primary Navigation">
-          <a href="#home" className="nav-logo" aria-label="Muhammad Umar Home">
-            U
-          </a>
-
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
@@ -256,33 +282,6 @@ function App() {
           </ul>
 
           <div className="nav-actions">
-            <button
-              type="button"
-              className="resume-btn"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setResumeOpen(true);
-              }}
-            >
-              <span>Resume</span>
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
-            </button>
-
             <button
               type="button"
               className={`mobile-menu-btn ${mobileMenuOpen ? 'is-open' : ''}`}
@@ -330,7 +329,7 @@ function App() {
               <div className="avatar-ring">
                 <img
                   src={profileImg}
-                  alt="Muhammad Umar - Senior Full-Stack MERN Developer"
+                  alt="Muhammad Umar - Senior Full-Stack Engineer"
                   className="avatar-img"
                 />
               </div>
@@ -357,7 +356,7 @@ function App() {
             >
               <span className="hero-intro">Hi, I&apos;m Muhammad Umar</span>
               <span className="hero-role">
-                Full-Stack <span className="accent-dot">MERN</span> Developer.
+                Senior Full-Stack Software Engineer<span className="accent-dot">.</span>
               </span>
             </h1>
 
@@ -365,9 +364,9 @@ function App() {
               className="hero-subtitle hero-enter"
               style={{ '--enter-delay': '0.44s', '--enter-duration': '0.8s' }}
             >
-              I&apos;m Muhammad Umar, a Senior Full-Stack MERN Developer with 4+ years of
-              experience building scalable, secure, and SEO-friendly web applications. Based in
-              Islamabad, Pakistan.
+              Senior Full-Stack Software Engineer with 4+ years of professional experience
+              specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js), Next.js,
+              TypeScript, and cloud-based application development. Based in Islamabad, Pakistan.
             </p>
 
             <div className="hero-tech-tags" aria-label="Core technologies">
@@ -407,12 +406,20 @@ function App() {
 
             <div className="about-card card" data-reveal="up" data-delay="100" data-duration="800">
               <p className="about-text">
-                I&apos;m a Senior Full-Stack MERN Developer with 4+ years of experience building
-                scalable, secure, and SEO-friendly web applications with Next.js, React, Node.js,
-                and MongoDB. I specialize in REST APIs, real-time features with Socket.io,
-                JWT/OAuth 2.0 authentication with RBAC, and automated CI/CD pipelines. I&apos;ve
-                delivered healthcare, hospital, and vaccination management platforms used in
-                real-world workflows.
+                Senior Full-Stack Software Engineer with 4+ years of professional experience
+                specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js), Next.js,
+                TypeScript, and cloud-based application development. Proven expertise in designing,
+                developing, and maintaining scalable web applications, high-performance responsive
+                frontend interfaces, secure RESTful APIs and GraphQL services, and optimized
+                database architectures across MongoDB and PostgreSQL. Strong command of data
+                structures, algorithms, design patterns, microservices architecture, and scalable
+                system design, alongside hands-on experience in application security (JWT, OAuth,
+                RBAC, secure coding practices), AWS, Docker, CI/CD pipelines, and automated
+                unit/integration testing with Jest and React Testing Library. Skilled in
+                Git/GitHub/GitLab workflows, code reviews, production-level debugging,
+                cross-functional collaboration (UI/UX, Product, QA), mentoring junior developers,
+                and taking full end-to-end project ownership from technical planning to production
+                deployment.
               </p>
             </div>
 
@@ -542,11 +549,20 @@ function App() {
                   <div className="timeline-top">
                     <div>
                       <h3 className="role-title">{exp.role}</h3>
-                      <p className="company-name">{exp.company}</p>
+                      <p className="company-name">
+                        {exp.company}
+                        {exp.location ? (
+                          <span className="company-location"> · {exp.location}</span>
+                        ) : null}
+                      </p>
                     </div>
                     <span className="date-pill">{exp.period}</span>
                   </div>
-                  <p className="timeline-desc">{exp.summary}</p>
+                  <ul className="timeline-highlights">
+                    {exp.highlights.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </div>
@@ -641,63 +657,6 @@ function App() {
           </div>
         </section>
       </main>
-
-      {/* CV / Resume Preview Modal */}
-      {resumeOpen ? (
-        <div
-          className="resume-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Muhammad Umar Resume"
-          onClick={() => setResumeOpen(false)}
-        >
-          <div className="resume-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="resume-modal-header">
-              <span className="resume-modal-title">Resume</span>
-              <div className="resume-modal-actions">
-                <a
-                  href="/Muhammad_Umar_Resume.pdf"
-                  download="Muhammad_Umar_Resume.pdf"
-                  className="resume-download-btn"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>Download</span>
-                </a>
-                <button
-                  type="button"
-                  className="resume-close-btn"
-                  aria-label="Close resume"
-                  onClick={() => setResumeOpen(false)}
-                >
-                  ×
-                </button>
-              </div>
-            </div>
-
-            <div className="resume-modal-body">
-              <iframe
-                src="/Muhammad_Umar_Resume.pdf#toolbar=0&navpanes=0"
-                title="Muhammad Umar Resume PDF"
-                className="resume-iframe"
-              />
-            </div>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }
