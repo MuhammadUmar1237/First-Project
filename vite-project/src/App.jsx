@@ -36,7 +36,7 @@ const SKILL_GROUPS = [
 const EXPERIENCES = [
   {
     role: 'Senior Full-Stack MERN Developer',
-    company: 'CloudQuik',
+    company: 'Softvolta',
     location: 'Islamabad, Pakistan',
     period: 'April 2024 – Present',
     current: true,
@@ -44,24 +44,12 @@ const EXPERIENCES = [
     highlights: [
       'Build and maintain scalable full-stack web applications using MongoDB, Express.js, React.js, Next.js, and Node.js',
       'Develop responsive, high-performance, and SEO-friendly interfaces with React.js, Next.js (SSR), Redux Toolkit, and Tailwind CSS',
-      'Design and integrate secure RESTful APIs and third-party services using Node.js and Express.js',
-      'Optimize MongoDB queries and application performance with caching, code splitting, and lazy loading',
+      'Design, build, and secure scalable RESTful APIs and third-party service integrations using Node.js and Express.js',
+      'Engineer optimized MongoDB schemas, Mongoose data access layers, indexing strategies, and aggregation pipelines',
+      'Implement secure authentication and authorization using JWT, OAuth 2.0, request validation, and Role-Based Access Control (RBAC)',
       'Implement real-time notifications, live alert tracking, and messaging using Socket.io',
+      'Optimize application performance via server-side caching, code splitting, and lazy loading',
       'Maintain CI/CD pipelines, Git/GitHub branching workflows, and pull request code reviews within Agile sprints',
-    ],
-  },
-  {
-    role: 'Full-Stack MERN Developer',
-    company: 'Ewarenet',
-    location: 'Islamabad, Pakistan',
-    period: 'May 2022 – Feb 2024',
-    current: false,
-    delay: 200,
-    highlights: [
-      'Designed, built, and secured scalable RESTful APIs in Node.js and Express.js for appointment scheduling, user management, patient workflows, and reporting',
-      'Engineered optimized MongoDB schemas, Mongoose data access layers, indexing strategies, and multi-stage aggregation pipelines',
-      'Implemented secure authentication and authorization using JWT, OAuth 2.0, request validation, and Role-Based Access Control (RBAC)',
-      'Developed responsive React.js single-page applications and collaborated across teams using Git workflows and Agile/Scrum practices',
     ],
   },
 ];
@@ -388,8 +376,8 @@ function App() {
               <p className="about-text">
                 I am Muhammad Umar, a Senior Full Stack MERN Developer with 2+ years of
                 professional experience in developing and maintaining scalable web applications. I
-                have worked with CloudQuik and Ewarenet, building full-stack solutions using
-                MongoDB, Express.js, React.js, Node.js, and Next.js.
+                have worked at Softvolta, building full-stack solutions using MongoDB, Express.js,
+                React.js, Node.js, and Next.js.
               </p>
               <p className="about-text">
                 My experience includes frontend and backend development, RESTful API development,
