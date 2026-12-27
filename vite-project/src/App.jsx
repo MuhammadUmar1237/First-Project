@@ -344,7 +344,7 @@ function App() {
               className="hero-subtitle hero-enter"
               style={{ '--enter-delay': '0.44s', '--enter-duration': '0.8s' }}
             >
-              Senior Full-Stack MERN Developer with 4+ years of professional experience building
+              Senior Full-Stack MERN Developer with 2+ years of professional experience building
               scalable web applications using MongoDB, Express.js, React.js, Node.js, and Next.js.
               Based in Islamabad, Pakistan.
             </p>
@@ -386,7 +386,7 @@ function App() {
 
             <div className="about-card card" data-reveal="up" data-delay="100" data-duration="800">
               <p className="about-text">
-                I am Muhammad Umar, a Senior Full Stack MERN Developer with 4+ years of
+                I am Muhammad Umar, a Senior Full Stack MERN Developer with 2+ years of
                 professional experience in developing and maintaining scalable web applications. I
                 have worked with CloudQuik and Ewarenet, building full-stack solutions using
                 MongoDB, Express.js, React.js, Node.js, and Next.js.
