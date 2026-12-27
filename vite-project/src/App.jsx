@@ -13,60 +13,41 @@ const NAV_ITEMS = [
 const SKILL_GROUPS = [
   {
     title: 'Frontend',
-    items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3'],
-    wide: true,
+    items: ['React.js', 'Next.js', 'JavaScript', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS', 'HTML5', 'CSS3'],
     delay: 80,
   },
   {
     title: 'Backend',
-    items: ['Node.js', 'Express.js'],
-    delay: 120,
+    items: ['Node.js', 'Express.js', 'RESTful APIs', 'Socket.io'],
+    delay: 140,
   },
   {
     title: 'Database',
-    items: ['MongoDB', 'PostgreSQL'],
-    delay: 160,
-  },
-  {
-    title: 'API Development',
-    items: ['RESTful APIs', 'GraphQL'],
+    items: ['MongoDB', 'Mongoose', 'Schema Design', 'Indexing', 'Aggregations'],
     delay: 200,
   },
   {
-    title: 'Cloud & Deployment',
-    items: ['AWS', 'Docker', 'CI/CD'],
-    delay: 240,
-  },
-  {
-    title: 'Version Control',
-    items: ['Git', 'GitHub', 'GitLab'],
-    delay: 280,
-  },
-  {
-    title: 'Testing',
-    items: ['Jest', 'React Testing Library'],
-    delay: 320,
+    title: 'Auth & Workflow',
+    items: ['JWT', 'OAuth 2.0', 'RBAC', 'Git', 'GitHub', 'CI/CD Pipelines'],
+    delay: 260,
   },
 ];
 
 const EXPERIENCES = [
   {
-    role: 'Senior Full-Stack Engineer',
-    company: 'Softvolta',
+    role: 'Senior Full-Stack MERN Developer',
+    company: 'CloudQuik',
     location: 'Islamabad, Pakistan',
     period: 'April 2024 – Present',
     current: true,
     delay: 100,
     highlights: [
-      'Design, develop, and maintain scalable, high-volume enterprise web applications using MongoDB, Express.js, React.js, Next.js, TypeScript, and Node.js',
-      'Develop responsive, high-performance, and SEO-friendly frontend interfaces with React.js and Next.js utilizing SSR, Redux Toolkit, and reusable Tailwind CSS component libraries',
-      'Build secure and scalable backend services, RESTful APIs, GraphQL endpoints, and third-party service integrations using Node.js and Express.js',
-      'Optimize MongoDB and PostgreSQL database architectures, queries, and application performance via server-side caching, code splitting, lazy loading, and bundle optimization',
-      'Implement real-time bidirectional features including instant notifications, live alert tracking, and messaging using Socket.io',
-      'Manage application deployment, cloud infrastructure on AWS, Docker containerization, and automated CI/CD pipelines via GitHub Actions and GitLab CI',
-      'Write unit and integration tests using Jest and React Testing Library to ensure reliability, troubleshoot complex technical issues, and resolve production-level bugs',
-      'Conduct pull request code reviews, manage Git branching workflows, mentor junior developers, contribute to microservices and architectural decisions, and collaborate with UI/UX designers, product managers, and QA teams',
-      'Take end-to-end ownership of projects from technical planning and estimation through production deployment within Agile sprints',
+      'Build and maintain scalable full-stack web applications using MongoDB, Express.js, React.js, Next.js, and Node.js',
+      'Develop responsive, high-performance, and SEO-friendly interfaces with React.js, Next.js (SSR), Redux Toolkit, and Tailwind CSS',
+      'Design and integrate secure RESTful APIs and third-party services using Node.js and Express.js',
+      'Optimize MongoDB queries and application performance with caching, code splitting, and lazy loading',
+      'Implement real-time notifications, live alert tracking, and messaging using Socket.io',
+      'Maintain CI/CD pipelines, Git/GitHub branching workflows, and pull request code reviews within Agile sprints',
     ],
   },
   {
@@ -77,11 +58,10 @@ const EXPERIENCES = [
     current: false,
     delay: 200,
     highlights: [
-      'Designed, built, and secured scalable RESTful APIs in Node.js and Express.js for appointment scheduling, user identity management, patient workflows, and automated reporting',
-      'Engineered optimized MongoDB schemas, Mongoose data access layers, indexing strategies, and multi-stage aggregation pipelines alongside PostgreSQL relational queries to improve performance',
-      'Implemented end-to-end application security through JWT authentication, OAuth 2.0 authorization flows, request validation, secure coding practices, and multi-tier Role-Based Access Control (RBAC)',
-      'Developed responsive React.js single-page applications and integrated third-party APIs while adhering to clean data structures, algorithms, and design patterns',
-      'Wrote unit tests, debugged production issues, and collaborated with cross-functional teams using Git, GitHub/GitLab version control, and Agile/Scrum practices',
+      'Designed, built, and secured scalable RESTful APIs in Node.js and Express.js for appointment scheduling, user management, patient workflows, and reporting',
+      'Engineered optimized MongoDB schemas, Mongoose data access layers, indexing strategies, and multi-stage aggregation pipelines',
+      'Implemented secure authentication and authorization using JWT, OAuth 2.0, request validation, and Role-Based Access Control (RBAC)',
+      'Developed responsive React.js single-page applications and collaborated across teams using Git workflows and Agile/Scrum practices',
     ],
   },
 ];
@@ -319,7 +299,7 @@ function App() {
           <div className="container panel-frame hero-container">
             <div className="availability-pill">
               <span className="availability-dot" />
-              Available for Full Stack Developer Project
+              Available for Full Stack MERN Developer Project
             </div>
 
             <div
@@ -329,7 +309,7 @@ function App() {
               <div className="avatar-ring">
                 <img
                   src={profileImg}
-                  alt="Muhammad Umar - Senior Full-Stack Engineer"
+                  alt="Muhammad Umar - Senior Full-Stack MERN Developer"
                   className="avatar-img"
                 />
               </div>
@@ -356,7 +336,7 @@ function App() {
             >
               <span className="hero-intro">Hi, I&apos;m Muhammad Umar</span>
               <span className="hero-role">
-                Senior Full-Stack Software Engineer<span className="accent-dot">.</span>
+                Senior Full-Stack MERN Developer<span className="accent-dot">.</span>
               </span>
             </h1>
 
@@ -364,13 +344,13 @@ function App() {
               className="hero-subtitle hero-enter"
               style={{ '--enter-delay': '0.44s', '--enter-duration': '0.8s' }}
             >
-              Senior Full-Stack Software Engineer with 4+ years of professional experience
-              specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js), Next.js,
-              TypeScript, and cloud-based application development. Based in Islamabad, Pakistan.
+              Senior Full-Stack MERN Developer with 4+ years of professional experience building
+              scalable web applications using MongoDB, Express.js, React.js, Node.js, and Next.js.
+              Based in Islamabad, Pakistan.
             </p>
 
             <div className="hero-tech-tags" aria-label="Core technologies">
-              {['React.js', 'Next.js', 'Node.js', 'MongoDB', 'TypeScript', 'Tailwind CSS'].map(
+              {['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Next.js', 'Tailwind CSS'].map(
                 (tech) => (
                   <span key={tech}>{tech}</span>
                 )
@@ -406,20 +386,21 @@ function App() {
 
             <div className="about-card card" data-reveal="up" data-delay="100" data-duration="800">
               <p className="about-text">
-                Senior Full-Stack Software Engineer with 4+ years of professional experience
-                specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js), Next.js,
-                TypeScript, and cloud-based application development. Proven expertise in designing,
-                developing, and maintaining scalable web applications, high-performance responsive
-                frontend interfaces, secure RESTful APIs and GraphQL services, and optimized
-                database architectures across MongoDB and PostgreSQL. Strong command of data
-                structures, algorithms, design patterns, microservices architecture, and scalable
-                system design, alongside hands-on experience in application security (JWT, OAuth,
-                RBAC, secure coding practices), AWS, Docker, CI/CD pipelines, and automated
-                unit/integration testing with Jest and React Testing Library. Skilled in
-                Git/GitHub/GitLab workflows, code reviews, production-level debugging,
-                cross-functional collaboration (UI/UX, Product, QA), mentoring junior developers,
-                and taking full end-to-end project ownership from technical planning to production
-                deployment.
+                I am Muhammad Umar, a Senior Full Stack MERN Developer with 4+ years of
+                professional experience in developing and maintaining scalable web applications. I
+                have worked with CloudQuik and Ewarenet, building full-stack solutions using
+                MongoDB, Express.js, React.js, Node.js, and Next.js.
+              </p>
+              <p className="about-text">
+                My experience includes frontend and backend development, RESTful API development,
+                database design and optimization, real-time communication using Socket.io, secure
+                authentication, and role-based access control. I have also worked on CI/CD
+                pipelines, Git workflows, and application performance optimization.
+              </p>
+              <p className="about-text">
+                Throughout my professional experience, I have contributed to Healthcare Management,
+                Hospital Management, and Vaccination Management Systems, delivering responsive
+                interfaces and reliable backend solutions.
               </p>
             </div>
 
