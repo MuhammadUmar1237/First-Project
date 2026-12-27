@@ -28,7 +28,7 @@ const SKILL_GROUPS = [
   },
   {
     title: 'Auth & Workflow',
-    items: ['JWT', 'OAuth 2.0', 'RBAC', 'Git', 'GitHub', 'CI/CD Pipelines'],
+    items: ['JWT', 'OAuth 2.0', 'RBAC', 'Git', 'GitHub'],
     delay: 260,
   },
 ];
@@ -49,7 +49,7 @@ const EXPERIENCES = [
       'Implement secure authentication and authorization using JWT, OAuth 2.0, request validation, and Role-Based Access Control (RBAC)',
       'Implement real-time notifications, live alert tracking, and messaging using Socket.io',
       'Optimize application performance via server-side caching, code splitting, and lazy loading',
-      'Maintain CI/CD pipelines, Git/GitHub branching workflows, and pull request code reviews within Agile sprints',
+      'Maintain Git/GitHub branching workflows and pull request code reviews within Agile sprints',
     ],
   },
 ];
@@ -382,8 +382,8 @@ function App() {
               <p className="about-text">
                 My experience includes frontend and backend development, RESTful API development,
                 database design and optimization, real-time communication using Socket.io, secure
-                authentication, and role-based access control. I have also worked on CI/CD
-                pipelines, Git workflows, and application performance optimization.
+                authentication, and role-based access control. I have also worked on Git
+                workflows and application performance optimization.
               </p>
               <p className="about-text">
                 Throughout my professional experience, I have contributed to Healthcare Management,
