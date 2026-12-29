@@ -12,71 +12,179 @@ const NAV_ITEMS = [
 
 const SKILL_GROUPS = [
   {
-    title: 'Frontend',
-    items: ['React.js', 'Next.js', 'JavaScript', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS', 'HTML5', 'CSS3'],
+    title: 'Backend & Architecture',
+    items: [
+      'Python',
+      'Django',
+      'Django REST Framework (DRF)',
+      'REST APIs',
+      'Backend Architecture',
+      'Microservices',
+      'Node.js',
+      'Express.js',
+    ],
     delay: 80,
   },
   {
-    title: 'Backend',
-    items: ['Node.js', 'Express.js', 'RESTful APIs', 'Socket.io'],
+    title: 'Frontend & Mobile',
+    items: [
+      'React.js',
+      'React Native',
+      'Next.js',
+      'JavaScript (ES6+)',
+      'TypeScript',
+      'Redux Toolkit',
+      'Tailwind CSS',
+      'Material UI',
+      'HTML5',
+      'CSS3',
+    ],
     delay: 140,
   },
   {
-    title: 'Database',
-    items: ['MongoDB', 'Mongoose', 'Schema Design', 'Indexing', 'Aggregations'],
+    title: 'AI / ML & Automation',
+    items: [
+      'AI/ML Integration',
+      'LLM APIs',
+      'OpenAI',
+      'Prompt Engineering',
+      'AI-Powered Features',
+      'Automated Workflows',
+      'Task Queues',
+    ],
     delay: 200,
   },
   {
-    title: 'Auth & Workflow',
-    items: ['JWT', 'OAuth 2.0', 'RBAC', 'Git', 'GitHub'],
+    title: 'Databases & Performance',
+    items: [
+      'PostgreSQL',
+      'MongoDB',
+      'Schema Design',
+      'Indexing',
+      'Query Optimization',
+      'Caching',
+      'Scalability Tuning',
+    ],
     delay: 260,
+  },
+  {
+    title: 'Cloud, DevOps & Security',
+    items: [
+      'Cloud Deployment',
+      'Docker',
+      'CI/CD Pipelines',
+      'GitHub Actions',
+      'Git',
+      'GitHub',
+      'GitLab',
+      'JWT',
+      'OAuth 2.0',
+      'RBAC',
+      'Application Security',
+    ],
+    wide: true,
+    delay: 320,
   },
 ];
 
 const EXPERIENCES = [
   {
-    role: 'Senior Full-Stack MERN Developer',
-    company: 'Softvolta',
+    role: 'Senior Full Stack Developer (Python, Django, React & React Native)',
+    company: 'CloudQuik Company',
     location: 'Islamabad, Pakistan',
     period: 'April 2024 – Present',
     current: true,
     delay: 100,
     highlights: [
-      'Build and maintain scalable full-stack web applications using MongoDB, Express.js, React.js, Next.js, and Node.js',
-      'Develop responsive, high-performance, and SEO-friendly interfaces with React.js, Next.js (SSR), Redux Toolkit, and Tailwind CSS',
-      'Design, build, and secure scalable RESTful APIs and third-party service integrations using Node.js and Express.js',
-      'Engineer optimized MongoDB schemas, Mongoose data access layers, indexing strategies, and aggregation pipelines',
-      'Implement secure authentication and authorization using JWT, OAuth 2.0, request validation, and Role-Based Access Control (RBAC)',
-      'Implement real-time notifications, live alert tracking, and messaging using Socket.io',
-      'Optimize application performance via server-side caching, code splitting, and lazy loading',
-      'Maintain Git/GitHub branching workflows and pull request code reviews within Agile sprints',
+      'Independently design, develop, scale, and optimize production-level web and mobile applications utilizing Python, Django, React.js, and React Native.',
+      'Build robust backend systems and scalable REST APIs using Python & Django, supporting high-volume enterprise workflows and seamless frontend/mobile integration.',
+      'Implement AI-powered features, LLM integrations, and automated backend workflows to streamline operations and enhance user productivity.',
+      'Optimize application performance, scalability, and security through database indexing, server-side caching, code splitting, and strict access controls.',
+      'Manage cloud deployment, Docker containerization, Git branching workflows, code reviews, and automated CI/CD pipelines via GitHub Actions.',
+      'Take full ownership of technical decisions, collaborate with product and cross-functional teams, and deliver high-quality, maintainable solutions.',
     ],
+  },
+  {
+    role: 'Full Stack Developer (Python, Django & React)',
+    company: 'Ewarenet',
+    location: 'Islamabad, Pakistan',
+    period: 'May 2022 – Feb 2024',
+    current: false,
+    delay: 200,
+    highlights: [
+      'Designed and secured scalable RESTful APIs and backend services for user identity management, scheduling, patient workflows, and automated reporting.',
+      'Engineered well-structured database schemas, query optimization strategies, and multi-stage data pipelines to significantly improve system response times.',
+      'Enforced end-to-end application security through JWT authentication, OAuth 2.0 authorization flows, request validation, and Role-Based Access Control (RBAC).',
+      'Developed responsive React.js web interfaces and collaborated with cross-functional teams using Git version control and Agile/Scrum methodologies.',
+    ],
+  },
+];
+
+const EDUCATION = [
+  {
+    degree: 'Bachelor of Science in Software Engineering',
+    institution: 'Gomal University',
+    location: 'D.I. Khan, Pakistan',
+    period: '2018 – 2022',
+    delay: 120,
   },
 ];
 
 const PROJECTS = [
   {
     index: '01',
-    title: 'Healthcare Management Platform',
-    description:
-      'A modular platform for patient onboarding, doctor rosters, appointments, billing, and clinical workflows. It includes SSR dashboards with analytics and real-time notifications.',
-    stack: ['Next.js', 'Node.js', 'MongoDB', 'Socket.io', 'Tailwind CSS'],
+    title: 'Healthcare Management & AI Automation Platform',
+    highlights: [
+      'Architected a modular full-stack platform for web and mobile managing patient onboarding, doctor rosters, scheduling, billing, and clinical workflows.',
+      'Integrated AI/LLM-powered automation for intelligent scheduling alerts, automated reporting summaries, and real-time operational notifications.',
+    ],
+    stack: [
+      'Python',
+      'Django',
+      'React.js',
+      'React Native',
+      'REST APIs',
+      'LLM Integration',
+      'Docker',
+      'GitHub Actions',
+    ],
     delay: 80,
   },
   {
     index: '02',
     title: 'Hospital Management System',
-    description:
-      'A unified system with separate portals for admins, medical staff, and patients, secured with JWT and fine-grained RBAC. MongoDB performance improved through compound indexes and caching.',
-    stack: ['MERN', 'Redux Toolkit', 'MUI'],
+    highlights: [
+      'Built unified backend services and responsive administrative portals supporting administrators, medical personnel, and patients with strict security compliance.',
+      'Optimized database response times via schema restructuring, compound indexing, and caching of frequently accessed administrative metrics.',
+    ],
+    stack: [
+      'Python',
+      'Django REST Framework',
+      'React.js',
+      'PostgreSQL',
+      'MongoDB',
+      'JWT',
+      'RBAC',
+      'Cloud Deployment',
+    ],
     delay: 160,
   },
   {
     index: '03',
     title: 'Vaccination Management System',
-    description:
-      'Backend and frontend for vaccine inventory tracking, automated slot scheduling, patient records, and digital immunization certificates, with a reusable UI component library.',
-    stack: ['MERN', 'Next.js', 'Tailwind CSS'],
+    highlights: [
+      'Engineered scalable backend logic for tracking vaccine inventory, automated slot scheduling, patient records, and digital immunization certificates.',
+      'Developed reusable UI component libraries across web and mobile, accelerating feature delivery and ensuring consistent design.',
+    ],
+    stack: [
+      'Python',
+      'Django',
+      'React.js',
+      'React Native',
+      'REST APIs',
+      'Tailwind CSS',
+      'CI/CD',
+    ],
     delay: 240,
   },
 ];
@@ -287,7 +395,7 @@ function App() {
           <div className="container panel-frame hero-container">
             <div className="availability-pill">
               <span className="availability-dot" />
-              Available for Full Stack MERN Developer Project
+              Available for Full Stack Developer Project
             </div>
 
             <div
@@ -297,7 +405,7 @@ function App() {
               <div className="avatar-ring">
                 <img
                   src={profileImg}
-                  alt="Muhammad Umar - Senior Full-Stack MERN Developer"
+                  alt="Muhammad Umar - Senior Full Stack Developer"
                   className="avatar-img"
                 />
               </div>
@@ -324,7 +432,7 @@ function App() {
             >
               <span className="hero-intro">Hi, I&apos;m Muhammad Umar</span>
               <span className="hero-role">
-                Senior Full-Stack MERN Developer<span className="accent-dot">.</span>
+                Senior Full Stack Developer<span className="accent-dot">.</span>
               </span>
             </h1>
 
@@ -332,13 +440,12 @@ function App() {
               className="hero-subtitle hero-enter"
               style={{ '--enter-delay': '0.44s', '--enter-duration': '0.8s' }}
             >
-              Senior Full-Stack MERN Developer with 2+ years of professional experience building
-              scalable web applications using MongoDB, Express.js, React.js, Node.js, and Next.js.
-              Based in Islamabad, Pakistan.
+              Senior Full Stack Developer with 4+ years of professional experience specializing in
+              Python, Django, React.js, and React Native. Based in Islamabad, Pakistan.
             </p>
 
             <div className="hero-tech-tags" aria-label="Core technologies">
-              {['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Next.js', 'Tailwind CSS'].map(
+              {['Python', 'Django', 'React.js', 'React Native', 'AI / LLM', 'PostgreSQL'].map(
                 (tech) => (
                   <span key={tech}>{tech}</span>
                 )
@@ -374,21 +481,19 @@ function App() {
 
             <div className="about-card card" data-reveal="up" data-delay="100" data-duration="800">
               <p className="about-text">
-                I am Muhammad Umar, a Senior Full Stack MERN Developer with 2+ years of
-                professional experience in developing and maintaining scalable web applications. I
-                have worked at Softvolta, building full-stack solutions using MongoDB, Express.js,
-                React.js, Node.js, and Next.js.
-              </p>
-              <p className="about-text">
-                My experience includes frontend and backend development, RESTful API development,
-                database design and optimization, real-time communication using Socket.io, secure
-                authentication, and role-based access control. I have also worked on Git
-                workflows and application performance optimization.
-              </p>
-              <p className="about-text">
-                Throughout my professional experience, I have contributed to Healthcare Management,
-                Hospital Management, and Vaccination Management Systems, delivering responsive
-                interfaces and reliable backend solutions.
+                Senior Full Stack Developer with 4+ years of professional experience specializing in
+                Python, Django, React.js, and React Native. Experienced in designing, developing,
+                scaling, and optimizing production-level web and mobile applications, scalable REST
+                APIs, and robust backend architectures. Strong expertise in frontend and backend
+                development, database design, performance optimization, and enterprise-grade
+                application security. Skilled in Django REST Framework, Node.js, Express.js,
+                Next.js, TypeScript, Redux Toolkit, PostgreSQL, and MongoDB. Experienced in
+                integrating AI/ML models, LLM APIs, and automation workflows into modern
+                applications. Proficient in cloud deployment, Docker, CI/CD pipelines, Git
+                workflows, microservices, JWT, OAuth 2.0, and RBAC. Delivered enterprise and
+                healthcare solutions, including Healthcare Management Platforms, Hospital Management
+                Systems, and Vaccination Management Systems, with a focus on building secure,
+                scalable, and maintainable web and mobile applications.
               </p>
             </div>
 
@@ -473,7 +578,11 @@ function App() {
                     <span className="project-index">{project.index}</span>
                     <h3 className="project-title">{project.title}</h3>
                   </div>
-                  <p className="project-desc">{project.description}</p>
+                  <ul className="project-highlights">
+                    {project.highlights.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
                   <div className="project-stack">
                     {project.stack.map((tech) => (
                       <span key={tech} className="stack-pill">
@@ -532,6 +641,31 @@ function App() {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
+                </article>
+              ))}
+            </div>
+
+            <div className="education-block">
+              <div data-reveal="up" data-delay="100" data-duration="750">
+                <h3 className="subsection-title">Education</h3>
+              </div>
+
+              {EDUCATION.map((edu) => (
+                <article
+                  key={edu.degree}
+                  className="education-card card"
+                  data-reveal="up"
+                  data-delay={edu.delay}
+                  data-duration="800"
+                >
+                  <div>
+                    <h4 className="role-title">{edu.degree}</h4>
+                    <p className="company-name">
+                      {edu.institution}
+                      <span className="company-location"> · {edu.location}</span>
+                    </p>
+                  </div>
+                  <span className="date-pill">{edu.period}</span>
                 </article>
               ))}
             </div>

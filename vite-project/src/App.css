@@ -542,6 +542,34 @@ main,
   flex-grow: 1;
 }
 
+.project-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.project-highlights li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.project-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
 .project-stack {
   display: flex;
   flex-wrap: wrap;
@@ -632,6 +660,19 @@ main,
 .company-location {
   color: var(--text-secondary);
   font-weight: 500;
+}
+
+.education-block {
+  margin-top: 36px;
+}
+
+.education-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
 }
 
 .timeline-highlights {
