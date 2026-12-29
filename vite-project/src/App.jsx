@@ -120,16 +120,6 @@ const EXPERIENCES = [
   },
 ];
 
-const EDUCATION = [
-  {
-    degree: 'Bachelor of Science in Software Engineering',
-    institution: 'Gomal University',
-    location: 'D.I. Khan, Pakistan',
-    period: '2018 – 2022',
-    delay: 120,
-  },
-];
-
 const PROJECTS = [
   {
     index: '01',
@@ -641,31 +631,6 @@ function App() {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
-                </article>
-              ))}
-            </div>
-
-            <div className="education-block">
-              <div data-reveal="up" data-delay="100" data-duration="750">
-                <h3 className="subsection-title">Education</h3>
-              </div>
-
-              {EDUCATION.map((edu) => (
-                <article
-                  key={edu.degree}
-                  className="education-card card"
-                  data-reveal="up"
-                  data-delay={edu.delay}
-                  data-duration="800"
-                >
-                  <div>
-                    <h4 className="role-title">{edu.degree}</h4>
-                    <p className="company-name">
-                      {edu.institution}
-                      <span className="company-location"> · {edu.location}</span>
-                    </p>
-                  </div>
-                  <span className="date-pill">{edu.period}</span>
                 </article>
               ))}
             </div>

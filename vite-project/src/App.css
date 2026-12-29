@@ -662,19 +662,6 @@ main,
   font-weight: 500;
 }
 
-.education-block {
-  margin-top: 36px;
-}
-
-.education-card {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 20px 24px;
-}
-
 .timeline-highlights {
   list-style: none;
   display: flex;
